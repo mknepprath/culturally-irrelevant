@@ -71,7 +71,9 @@ jobs:
             git commit -m "Update visual baselines"
             git push
           fi
-          gh pr edit "${{ github.event.pull_request.number }}" --remove-label update-visual-snapshots
+          # REST, not `gh pr edit`: that fails on this repo on a deprecated
+          # classic-Projects GraphQL field.
+          gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-visual-snapshots"
         env:
           GH_TOKEN: ${{ github.token }}
 
