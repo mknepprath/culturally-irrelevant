@@ -5,7 +5,6 @@ import styles from "./card.module.css";
 
 interface CardProps extends ComponentPropsWithoutRef<"a"> {
   clip?: any;
-  isDarkMode?: boolean;
   isOfficial?: boolean;
   medium?: string;
   message?: string;
@@ -18,7 +17,6 @@ interface CardProps extends ComponentPropsWithoutRef<"a"> {
 export default function Card({
   className,
   clip,
-  isDarkMode,
   isOfficial,
   medium,
   message,
@@ -37,7 +35,6 @@ export default function Card({
         styles.card,
         {
           [styles.official]: isOfficial,
-          [styles.dark]: isDarkMode,
         },
         className
       )}

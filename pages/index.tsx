@@ -1,7 +1,6 @@
 import React from "react";
 import Head from "next/head";
 import Link from "next/link";
-import classnames from "classnames";
 import useSWR from "swr";
 
 import Button from "../components/button";
@@ -10,7 +9,9 @@ import Dialog from "../components/dialog";
 import FloatingActionButton from "../components/fab";
 import Footer from "../components/footer";
 import Form from "../components/form";
+import Highlight from "../components/highlight";
 import InternalLink from "../components/internal-link";
+import Message from "../components/message";
 import SearchBar from "../components/search-bar";
 
 import { LOADING_RECOMMENDATIONS } from "../libs/constants";
@@ -18,18 +19,16 @@ import fetcher from "../libs/fetch";
 import filterRecommendations from "../libs/filter";
 import randomInteger from "../libs/random-integer";
 import shuffle from "../libs/shuffle";
-import type { Recommendation, ThemeProps } from "../libs/types";
+import type { Recommendation } from "../libs/types";
 
 import styles from "./index.module.css";
 
-export default function Home({ theme }: ThemeProps) {
+export default function Home() {
   const [showDialog, setShowDialog] = React.useState(false);
   const open = () => setShowDialog(true);
   const close = () => setShowDialog(false);
 
   const [numberOfCards, setNumberOfCards] = React.useState(16);
-
-  const [isDarkMode, setIsDarkMode] = theme;
 
   const [filter, setFilter] = React.useState("");
   const { data: recommendations, error } = useSWR<Recommendation[]>(
@@ -62,7 +61,7 @@ export default function Home({ theme }: ThemeProps) {
         <Link href="/about">
           <img
             alt="Culturally Irrelevant logo"
-            className={classnames(styles.logo, { [styles.dark]: isDarkMode })}
+            className={styles.logo}
             src="/logo.png"
           />
         </Link>
@@ -82,7 +81,6 @@ export default function Home({ theme }: ThemeProps) {
           className={styles.aboutLink}
           cypressattr="about-link"
           href="/about"
-          isDarkMode={isDarkMode}
         >
           About the Podcast
         </InternalLink>
@@ -95,7 +93,6 @@ export default function Home({ theme }: ThemeProps) {
 
         <Button
           className={styles.desktopRecommendLink}
-          isDarkMode={isDarkMode}
           onClick={open}
         >
           Submit a Recommendation
@@ -104,7 +101,6 @@ export default function Home({ theme }: ThemeProps) {
         <InternalLink
           className={styles.mobileRecommendLink}
           href="/recommend"
-          isDarkMode={isDarkMode}
         >
           Submit a Recommendation
         </InternalLink>
@@ -112,42 +108,27 @@ export default function Home({ theme }: ThemeProps) {
         <p className="description">
           All of the recommendations made on the Culturally Irrelevant podcast
           are highlighted in{" "}
-          <span
-            className={classnames(styles.highlightPurple, {
-              [styles.dark]: isDarkMode,
-            })}
-          >
-            purple
-          </span>
-          <span
-            className={classnames(styles.highlightRed, {
-              [styles.dark]: isDarkMode,
-            })}
-          >
-            red
-          </span>{" "}
+          <Highlight>
+            <span className="light-only">red</span>
+            <span className="dark-only">purple</span>
+          </Highlight>{" "}
           below.
         </p>
 
         {error ? (
-          <div
-            className={classnames(styles.message, styles.error, {
-              [styles.dark]: isDarkMode,
-            })}
-          >
+          <Message className={styles.message} variant="error">
             Failed to load recommendations
-          </div>
+          </Message>
         ) : null}
 
         {!recommendations && !error ? (
-          <div
-            className={classnames(styles.message, {
-              [styles.dark]: isDarkMode,
-            })}
+          <Message
+            className={styles.message}
             suppressHydrationWarning
+            variant="loading"
           >
             {shuffle(LOADING_RECOMMENDATIONS)[0]}
-          </div>
+          </Message>
         ) : null}
 
         {recommendations && !error ? (
@@ -165,7 +146,6 @@ export default function Home({ theme }: ThemeProps) {
                 {filteredRecommendations.slice(0, numberOfCards).map((rec) => (
                   <Card
                     clip={rec.clip}
-                    isDarkMode={isDarkMode}
                     key={rec.id}
                     medium={rec.medium}
                     message={rec.message}
@@ -178,18 +158,11 @@ export default function Home({ theme }: ThemeProps) {
                 ))}
               </div>
             ) : (
-              <div
-                className={classnames(styles.message, {
-                  [styles.dark]: isDarkMode,
-                })}
-              >
-                No results match this search
-              </div>
+              <Message>No results match this search</Message>
             )}
 
             {filteredRecommendations.length > numberOfCards ? (
               <Button
-                isDarkMode={isDarkMode}
                 onClick={() =>
                   setNumberOfCards((numberOfCards) => numberOfCards + 32)
                 }
@@ -201,12 +174,11 @@ export default function Home({ theme }: ThemeProps) {
         ) : null}
       </main>
 
-      <Footer isDarkMode={isDarkMode} />
+      <Footer />
 
       <Dialog
         aria-label="Form for submitting a recommendation"
         close={close}
-        isDarkMode={isDarkMode}
         showDialog={showDialog}
       >
         <h2 className={styles.h2}>Submit a Recommendation</h2>
@@ -215,21 +187,12 @@ export default function Home({ theme }: ThemeProps) {
           overlooked in movies, video games, comic books, etc!{" "}
         </p>
 
-        <Form isDarkMode={isDarkMode} />
+        <Form />
       </Dialog>
 
       <FloatingActionButton>
-        <Button isDarkMode={isDarkMode} onClick={open}>
+        <Button onClick={open}>
           Submit a Recommendation
-        </Button>
-      </FloatingActionButton>
-
-      <FloatingActionButton className={styles.darkModeSwitch} top>
-        <Button
-          isDarkMode={isDarkMode}
-          onClick={() => setIsDarkMode((isDarkMode) => !isDarkMode)}
-        >
-          {isDarkMode ? "Light Mode" : "Dark Mode"}
         </Button>
       </FloatingActionButton>
     </div>

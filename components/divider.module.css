@@ -1,0 +1,6 @@
+.divider {
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  margin: 0;
+  width: 30%;
+}

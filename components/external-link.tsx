@@ -3,25 +3,13 @@ import classnames from "classnames";
 
 import styles from "./link.module.css";
 
-interface ExternalLinkProps extends ComponentPropsWithoutRef<"a"> {
-  isDarkMode?: boolean;
-}
-
 export default function ExternalLink({
   children,
   className,
-  isDarkMode,
   ...props
-}: ExternalLinkProps) {
+}: ComponentPropsWithoutRef<"a">) {
   return (
-    <a
-      className={classnames(
-        styles.link,
-        { [styles.dark]: isDarkMode },
-        className
-      )}
-      {...props}
-    >
+    <a className={classnames(styles.link, className)} {...props}>
       {children}
     </a>
   );

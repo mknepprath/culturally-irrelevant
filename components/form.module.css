@@ -14,16 +14,28 @@
 
 .input,
 .textarea {
+  background-color: var(--color-input-bg);
   border: var(--border);
   border-radius: var(--border-radius);
-  box-sizing: border-box;
-  padding: 8px;
+  color: var(--black);
+  /* Field colors are fixed light in both themes; keep UA bits (placeholder,
+     caret, autofill) light too. */
+  color-scheme: light;
+  font-family: var(--font-sans);
   font-size: 1rem;
-  width: 100%;
-  max-width: 100%;
   margin-bottom: 16px;
+  max-width: 100%;
+  padding: 8px;
+  width: 100%;
 }
-.form.dark .input,
-.form.dark .textarea {
-  background-color: var(--white-dark);
+
+.textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.error {
+  color: var(--color-accent);
+  font-weight: 500;
+  margin: -8px 0 16px;
 }

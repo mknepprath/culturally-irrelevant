@@ -1,24 +1,21 @@
 import Head from "next/head";
-import classnames from "classnames";
 import useSWR from "swr";
 
-import Button from "../components/button";
-import FloatingActionButton from "../components/fab";
 import Footer from "../components/footer";
 import InternalLink from "../components/internal-link";
+import Message from "../components/message";
 import Player from "../components/player";
+import TextLink from "../components/text-link";
 
 import { LOADING_MESSAGES } from "../libs/constants";
 import fetcher from "../libs/fetch";
 import shuffle from "../libs/shuffle";
-import type { Clip, ThemeProps } from "../libs/types";
+import type { Clip } from "../libs/types";
 
 import styles from "./mixtape.module.css";
 
-export default function Mixtape({ theme }: ThemeProps) {
+export default function Mixtape() {
   const { data: clips } = useSWR<Clip[]>("/api/player-clips", fetcher);
-
-  const [isDarkMode, setIsDarkMode] = theme;
 
   return (
     <div className="container">
@@ -37,14 +34,12 @@ export default function Mixtape({ theme }: ThemeProps) {
 
       <main>
         <div className={styles.buttonWrapper} data-cy="mixtape-page">
-          <InternalLink href="/" isDarkMode={isDarkMode}>
-            Go Home
-          </InternalLink>
+          <InternalLink href="/">Go Home</InternalLink>
         </div>
 
         <img
           alt="Tyler, Ben, Josh, and Dane, the hosts of Culturally Irrelevant"
-          className={classnames(styles.ciGang, { [styles.dark]: isDarkMode })}
+          className={styles.ciGang}
           src="/gang.jpg"
         />
 
@@ -53,53 +48,26 @@ export default function Mixtape({ theme }: ThemeProps) {
         <p className="description">
           Hit play to listen to highlights from the Culturally Irrelevant
           podcast, including recommendations and other fun hijinks. A special
-          thanks to{" "}
-          <a
-            href="https://roccow.bandcamp.com/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            RoccoW
-          </a>{" "}
+          thanks to <TextLink href="https://roccow.bandcamp.com/">RoccoW</TextLink>{" "}
           for providing our{" "}
-          <a
-            href="https://soundcloud.com/roccow/break-a-leg"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+          <TextLink href="https://soundcloud.com/roccow/break-a-leg">
             theme music
-          </a>
+          </TextLink>
           .
         </p>
-
-        {!clips ? (
-          <div
-            className={classnames(styles.message, {
-              [styles.dark]: isDarkMode,
-            })}
-            suppressHydrationWarning
-          >
-            {shuffle(LOADING_MESSAGES)[0]}
-          </div>
-        ) : null}
 
         {clips ? (
           <div className={styles.player}>
             <Player clips={clips} />
           </div>
-        ) : null}
+        ) : (
+          <Message suppressHydrationWarning variant="loading">
+            {shuffle(LOADING_MESSAGES)[0]}
+          </Message>
+        )}
       </main>
 
-      <Footer isDarkMode={isDarkMode} />
-
-      <FloatingActionButton className={styles.darkModeSwitch} top>
-        <Button
-          isDarkMode={isDarkMode}
-          onClick={() => setIsDarkMode((isDarkMode) => !isDarkMode)}
-        >
-          {isDarkMode ? "Light Mode" : "Dark Mode"}
-        </Button>
-      </FloatingActionButton>
+      <Footer />
     </div>
   );
 }

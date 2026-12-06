@@ -28,6 +28,7 @@ export default function SearchBar({
     text: "...",
   });
   const [delay, setDelay] = React.useState(2000);
+  const id = React.useId();
 
   useInterval(
     () => {
@@ -56,10 +57,13 @@ export default function SearchBar({
 
   return (
     <div className={className} {...props}>
-      <label htmlFor="search">Search</label>
+      <label className={styles.label} htmlFor={id}>
+        Search
+      </label>
       <input
         className={styles.input}
-        id="search"
+        id={id}
+        type="search"
         onChange={(event) => setFilter(event.currentTarget.value)}
         placeholder={placeholder.text.slice(0, placeholder.index)}
       />

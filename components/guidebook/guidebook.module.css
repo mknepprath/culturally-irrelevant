@@ -1,0 +1,298 @@
+/* Layout */
+
+.main {
+  align-items: stretch;
+  width: 100%;
+}
+
+.backLink {
+  align-self: flex-start;
+  max-width: 240px;
+  width: 100%;
+}
+
+.intro {
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+.toc {
+  border-left: var(--border-width) solid var(--color-accent);
+  columns: 2;
+  line-height: 1.8;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+}
+.toc ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  scroll-margin-top: var(--spacing-lg);
+}
+.section > h2 {
+  font-size: 2.25rem;
+  margin: 0;
+}
+.section h3 {
+  font-size: 1.5rem;
+  margin: var(--spacing-lg) 0 0;
+  scroll-margin-top: var(--spacing-lg);
+}
+.section p {
+  line-height: 1.5;
+  margin: 0;
+}
+
+.notes {
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Specimen: the same content rendered in a light and a dark pane. */
+
+.specimen {
+  display: grid;
+  gap: var(--spacing-sm);
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+@media (min-width: 720px) {
+  .specimen:not(.wide) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pane {
+  align-items: flex-start;
+  border: 2px solid var(--color-divider);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  /* Room for the 16px hover shadow and the card's link badge. */
+  padding: 3rem 2rem 2.5rem 1.5rem;
+  position: relative;
+}
+.pane.center {
+  align-items: center;
+}
+
+.paneLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  left: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  position: absolute;
+  text-transform: uppercase;
+  top: 0.75rem;
+}
+
+.row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.fill {
+  width: 100%;
+}
+
+/* Tokens */
+
+.tableWrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.table th,
+.table td {
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+.table th {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.table code {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.swatch {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.chip {
+  border-radius: 6px;
+  /* Visible even when the swatch matches the cell background. */
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.5);
+  display: inline-block;
+  flex: none;
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.palette {
+  display: grid;
+  gap: var(--spacing-sm);
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.paletteItem {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 0.4rem;
+}
+.paletteItem .chip {
+  height: 3.5rem;
+  width: 100%;
+}
+
+/* Foundations */
+
+.typeSample {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+.typeSample h2,
+.typeSample h3,
+.typeSample p {
+  margin: 0;
+}
+.typeMeta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+.cardHeading {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.cardBody {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.spacingRow {
+  align-items: center;
+  display: grid;
+  font-size: 0.85rem;
+  gap: var(--spacing-sm);
+  grid-template-columns: 9rem 1fr;
+}
+.spacingBar {
+  background: var(--color-accent);
+  border-radius: 3px;
+  height: 0.75rem;
+}
+
+.shapes {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  width: 100%;
+}
+
+.shape {
+  align-items: center;
+  background: var(--color-surface);
+  color: var(--color-text);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  height: 5rem;
+  justify-content: center;
+  padding: 0.5rem;
+  text-align: center;
+}
+.shapeBorder {
+  border: var(--border);
+}
+.shapeRadius {
+  border: var(--border);
+  border-radius: var(--border-radius);
+}
+.shapeShadow {
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+.shapeShadow2x {
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-2x);
+}
+.shapeLift {
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  cursor: default;
+  transition: background-color var(--duration) ease,
+    box-shadow var(--duration) ease, transform var(--duration) ease;
+}
+.shapeLift:hover {
+  background-color: var(--color-surface-hover);
+  box-shadow: var(--shadow-2x);
+  transform: var(--translate-up);
+}
+
+.photo {
+  border-radius: var(--border-radius);
+  filter: var(--image-filter);
+  width: 100%;
+}
+
+.logo {
+  background-color: var(--color-brand);
+  border-radius: var(--border-radius);
+  height: 160px;
+  object-fit: contain;
+  width: 160px;
+}
+
+/* The 404 panel, shown in place rather than absolutely positioned. */
+.panel {
+  background-color: var(--color-brand);
+  border: var(--border-width) solid var(--color-brand-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-2x);
+  color: var(--color-on-brand);
+  padding: 1.5rem;
+}
+.panel h4 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.panel p {
+  margin: 0;
+}
+.panel a {
+  text-decoration: underline;
+}
+
+/* Fixed-position components, pinned in place for display. */
+.static {
+  position: static;
+}

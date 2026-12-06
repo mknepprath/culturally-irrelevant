@@ -6,6 +6,13 @@ import Document, {
   NextScript,
 } from "next/document";
 
+// Applies the stored theme before first paint, avoiding a light flash.
+// Keep the key and shape in sync with `THEME` / `_app`.
+const THEME_SCRIPT = `try {
+  var stored = JSON.parse(localStorage.getItem("theme"));
+  if (stored && stored.isDarkMode) document.documentElement.dataset.theme = "dark";
+} catch (e) {}`;
+
 const BASE_URL =
   process.env.NODE_ENV === "development"
     ? "localhost:3000"
@@ -31,6 +38,7 @@ export default class MyDocument extends Document {
           <meta property="og:image:height" content="627" />
         </Head>
         <body>
+          <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
           <Main />
           <NextScript />
         </body>

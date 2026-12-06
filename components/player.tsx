@@ -25,7 +25,8 @@ export default function Player({ clips }: { clips: Clip[] }) {
 
   const audioElement = React.useRef<HTMLAudioElement>(null);
   React.useEffect(() => {
-    if (audioElement.current) audioElement.current.play();
+    // Autoplay is blocked until the visitor interacts with the page.
+    audioElement.current?.play().catch(() => {});
   }, [clipIndex, blip]);
 
   const { clip, episode, name } = clips[clipIndex];

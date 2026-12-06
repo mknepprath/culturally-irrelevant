@@ -1,12 +1,3 @@
-import type { Dispatch, SetStateAction } from "react";
-
-// `[isDarkMode, setIsDarkMode]`, passed to every page from `_app`.
-export type Theme = [boolean, Dispatch<SetStateAction<boolean>>];
-
-export interface ThemeProps {
-  theme: Theme;
-}
-
 export interface Episode {
   episode: string;
   title: string;

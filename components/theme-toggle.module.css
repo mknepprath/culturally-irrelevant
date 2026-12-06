@@ -1,0 +1,6 @@
+/* System dark mode is treated as intent, so the toggle steps aside. */
+@media (prefers-color-scheme: dark) {
+  .themeToggle {
+    display: none !important;
+  }
+}
