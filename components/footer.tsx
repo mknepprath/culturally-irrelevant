@@ -4,17 +4,12 @@ import classnames from "classnames";
 
 import styles from "./footer.module.css";
 
-interface FooterProps extends ComponentPropsWithoutRef<"footer"> {
-  isDarkMode?: boolean;
-}
-
 export default function Footer({
   className,
-  isDarkMode,
   ...props
-}: FooterProps) {
+}: ComponentPropsWithoutRef<"footer">) {
   return (
-    <footer className={classnames({ dark: isDarkMode }, className)} {...props}>
+    <footer className={classnames(styles.footer, className)} {...props}>
       <p>
         <a
           href="https://mknepprath.com"
@@ -24,9 +19,9 @@ export default function Footer({
           Built with ♥ by Michael Knepprath
         </a>
       </p>
-      <p>&nbsp;&bull;&nbsp;</p>
-      <p className={classnames(styles.link, { [styles.dark]: isDarkMode })}>
-        <Link href="/about">
+      <p aria-hidden>&nbsp;&bull;&nbsp;</p>
+      <p>
+        <Link className={styles.link} href="/about">
           In Memory of Dane Christenson
         </Link>
       </p>

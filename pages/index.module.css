@@ -1,45 +1,9 @@
-@media (prefers-color-scheme: dark) {
-  .darkModeSwitch {
-    display: none;
-  }
-}
-
 .filter {
   align-items: center;
   display: flex;
   justify-content: center;
   margin-top: 1rem;
   width: 100%;
-}
-
-.highlightPurple {
-  background: var(--culturally-irrelevant-red-dark);
-  border-radius: 8px;
-  display: none;
-  padding: 0px 6px 4px;
-}
-.highlightPurple.dark {
-  display: inline;
-}
-@media (prefers-color-scheme: dark) {
-  .highlightPurple {
-    display: inline;
-  }
-}
-.highlightRed {
-  background: var(--culturally-irrelevant-red);
-  border-radius: 8px;
-  color: var(--white);
-  display: inline;
-  padding: 2px 6px;
-}
-.highlightRed.dark {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  .highlightRed {
-    display: none;
-  }
 }
 
 .aboutLink {
@@ -68,26 +32,22 @@
 }
 
 .logo {
-  background-color: var(--culturally-irrelevant-red);
-  border-radius: 10px;
+  background-color: var(--color-brand);
+  border-radius: var(--border-radius);
+  cursor: pointer;
   height: 288px;
   margin-bottom: 48px;
   object-fit: contain;
-  cursor: pointer;
+  transition: background-color var(--duration) ease;
   width: 288px;
-  transition: background-color 0.15s ease;
-}
-.logo.dark {
-  background-color: var(--culturally-irrelevant-red-dark);
-}
-@media (prefers-color-scheme: dark) {
-  .logo {
-    background-color: var(--culturally-irrelevant-red-dark);
-  }
 }
 .logo:hover {
-  animation: shake 0.2s;
-  animation-iteration-count: infinite;
+  animation: shake 0.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo:hover {
+    animation: none;
+  }
 }
 
 .grid {
@@ -105,39 +65,7 @@
 }
 
 .message {
-  background-color: var(--white);
-  border: var(--border);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  color: inherit;
   margin-top: 3rem;
-  padding: 1.5rem;
-  text-align: left;
-}
-.message:not(.error) {
-  animation: shake 0.6s;
-  animation-iteration-count: infinite;
-}
-.message.dark {
-  background-color: var(--dark);
-}
-@media (prefers-color-scheme: dark) {
-  .message {
-    background-color: var(--dark);
-  }
-}
-
-.error {
-  background-color: var(--culturally-irrelevant-red);
-  color: var(--white);
-}
-.error.dark {
-  background-color: var(--highlight-dark);
-}
-@media (prefers-color-scheme: dark) {
-  .error {
-    background-color: var(--highlight-dark);
-  }
 }
 
 @keyframes shake {
@@ -174,4 +102,11 @@
   100% {
     transform: translate(1px, -2px) rotate(-1deg);
   }
+}
+
+/* Shared with pages/episode/[id].tsx */
+.goHome {
+  align-self: flex-start;
+  max-width: 240px;
+  width: 100%;
 }

@@ -1,14 +1,14 @@
 import Head from "next/head";
 
+import Footer from "../components/footer";
 import InternalLink from "../components/internal-link";
 import { EPISODES } from "../libs/constants";
-import type { ThemeProps } from "../libs/types";
 
-export default function About({ theme }: ThemeProps) {
-  const [isDarkMode] = theme;
+import styles from "./episodes.module.css";
 
+export default function Episodes() {
   return (
-    <div className="container" data-cy="about-page">
+    <div className="container" data-cy="episodes-page">
       <Head>
         <title>Culturally Irrelevant - Episodes</title>
         <meta
@@ -21,14 +21,24 @@ export default function About({ theme }: ThemeProps) {
       </Head>
 
       <main>
-        {EPISODES?.map((data, index) => (
-          <InternalLink
-            key={data.episode}
-            href={`/episode/${index + 1}`}
-            isDarkMode={isDarkMode}
-          >{`#${data.episode} - ${data.title}`}</InternalLink>
-        ))}
+        <div className={styles.linkWrapper}>
+          <InternalLink href="/">Go Home</InternalLink>
+        </div>
+
+        <h1 className="title">Episodes</h1>
+
+        <ol className={styles.list}>
+          {EPISODES.map((data, index) => (
+            <li key={data.episode}>
+              <InternalLink href={`/episode/${index + 1}`}>
+                {`#${data.episode} - ${data.title}`}
+              </InternalLink>
+            </li>
+          ))}
+        </ol>
       </main>
+
+      <Footer />
     </div>
   );
 }

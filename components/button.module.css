@@ -1,44 +1,33 @@
 .button {
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border: var(--border);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
+  color: var(--color-text);
   cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 500;
   padding: 0.75rem;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease,
-    transform 0.15s ease;
+  transition: background-color var(--duration) ease,
+    box-shadow var(--duration) ease, transform var(--duration) ease;
 }
 .button:hover,
-.button:focus,
+.button:focus-visible,
 .button:active {
-  background-color: var(--highlight);
+  background-color: var(--color-surface-hover);
   box-shadow: var(--shadow-2x);
   transform: var(--translate-up);
 }
 
-.button.dark {
-  color: var(--white-dark);
-  background-color: var(--dark);
+.button:disabled {
+  box-shadow: var(--shadow-sm);
+  cursor: not-allowed;
+  opacity: 0.55;
 }
-.button.dark:hover,
-.button.dark:focus,
-.button.dark:active {
-  background-color: var(--highlight-dark);
-}
-
-@media (prefers-color-scheme: dark) {
-  .button {
-    color: var(--white-dark);
-    background-color: var(--dark);
-  }
-
-  .button:hover,
-  .button:focus,
-  .button:active {
-    background-color: var(--highlight-dark);
-  }
+.button:disabled:hover,
+.button:disabled:active {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transform: none;
 }

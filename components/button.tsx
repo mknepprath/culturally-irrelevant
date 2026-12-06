@@ -3,23 +3,16 @@ import classnames from "classnames";
 
 import styles from "./button.module.css";
 
-interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
-  isDarkMode?: boolean;
-}
-
 export default function Button({
   children,
   className,
-  isDarkMode,
+  type = "button",
   ...props
-}: ButtonProps) {
+}: ComponentPropsWithoutRef<"button">) {
   return (
     <button
-      className={classnames(
-        styles.button,
-        { [styles.dark]: isDarkMode },
-        className
-      )}
+      className={classnames(styles.button, className)}
+      type={type}
       {...props}
     >
       {children}

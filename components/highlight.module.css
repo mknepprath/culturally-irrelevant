@@ -1,0 +1,6 @@
+.highlight {
+  background: var(--color-brand);
+  border-radius: 8px;
+  color: var(--color-on-brand);
+  padding: 2px 6px;
+}

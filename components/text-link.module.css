@@ -1,0 +1,10 @@
+.textLink {
+  color: var(--color-accent);
+  text-decoration: var(--link-decoration);
+  transition: color var(--duration) ease;
+}
+.textLink:hover,
+.textLink:focus-visible {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}

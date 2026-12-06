@@ -1,5 +1,8 @@
+import Head from "next/head";
 import Link from "next/link";
 import useSWR from "swr";
+
+import InlineLoader from "../components/inline-loader";
 
 import randomInteger from "../libs/random-integer";
 
@@ -16,12 +19,15 @@ export default function Custom404() {
   let rec: Recommendation | undefined;
 
   if (recommendations) {
-    const index = randomInteger(0, recommendations.length);
+    const index = randomInteger(0, recommendations.length - 1);
     rec = recommendations[index];
   }
 
   return (
     <>
+      <Head>
+        <title>Culturally Irrelevant - Page Not Found</title>
+      </Head>
       <Link href="/">
         <img
           alt="A photo of a broken robot, signifying the fact that you've reached a error page."
@@ -37,11 +43,7 @@ export default function Custom404() {
             Have you checked out <a href={rec.url}>{rec.recommendation}</a> yet?
           </p>
         ) : (
-          <>
-            <span className={styles.dot1}>.</span>
-            <span className={styles.dot2}>.</span>
-            <span className={styles.dot3}>.</span>
-          </>
+          <InlineLoader className={styles.loader} />
         )}
       </div>
     </>

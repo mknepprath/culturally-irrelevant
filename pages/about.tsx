@@ -1,30 +1,28 @@
 import Head from "next/head";
-import classnames from "classnames";
 import useSWR from "swr";
 
-import Button from "../components/button";
-import FloatingActionButton from "../components/fab";
+import Divider from "../components/divider";
 import Footer from "../components/footer";
+import InlineLoader from "../components/inline-loader";
 import InternalLink from "../components/internal-link";
+import TextLink from "../components/text-link";
 
 import fetcher from "../libs/fetch";
 import randomInteger from "../libs/random-integer";
-import type { Recommendation, ThemeProps } from "../libs/types";
+import type { Recommendation } from "../libs/types";
 
 import styles from "./about.module.css";
 
-export default function About({ theme }: ThemeProps) {
+export default function About() {
   const { data: recommendations, error } = useSWR<Recommendation[]>(
     "/api/recommendations",
     fetcher
   );
 
-  const [isDarkMode, setIsDarkMode] = theme;
-
   const podcastRecommendations = recommendations
     ? recommendations.filter((rec) => rec.isOfficial)
     : [];
-  const index = randomInteger(0, podcastRecommendations.length);
+  const index = randomInteger(0, podcastRecommendations.length - 1);
   const recommendationString = podcastRecommendations.length
     ? `, like that time
   ${podcastRecommendations[index].name.split(" ")[0]} brought
@@ -49,14 +47,14 @@ export default function About({ theme }: ThemeProps) {
 
       <main>
         <div className={styles.buttonWrapper}>
-          <InternalLink href="/" isDarkMode={isDarkMode}>
+          <InternalLink href="/">
             Go Home
           </InternalLink>
         </div>
 
         <img
           alt="Tyler, Ben, Josh, and Dane, the hosts of Culturally Irrelevant"
-          className={classnames(styles.ciGang, { [styles.dark]: isDarkMode })}
+          className={styles.ciGang}
           src="/gang.jpg"
         />
 
@@ -66,36 +64,10 @@ export default function About({ theme }: ThemeProps) {
           {`We are Culturally Irrelevant, a now-defunct podcast hosted by four friends
           who shared overlooked goodies in pop culture with each other
           and our listeners${recommendationString}`}
-          {recommendations ? (
-            "."
-          ) : (
-            <>
-              <span
-                className={classnames(styles.dot1, {
-                  [styles.dark]: isDarkMode,
-                })}
-              >
-                .
-              </span>
-              <span
-                className={classnames(styles.dot2, {
-                  [styles.dark]: isDarkMode,
-                })}
-              >
-                .
-              </span>
-              <span
-                className={classnames(styles.dot3, {
-                  [styles.dark]: isDarkMode,
-                })}
-              >
-                .
-              </span>
-            </>
-          )}
+          {recommendations ? "." : <InlineLoader />}
         </p>
 
-        <InternalLink cypressattr="mixtape-link" href="/mixtape" isDarkMode={isDarkMode}>
+        <InternalLink cypressattr="mixtape-link" href="/mixtape">
           Listen to the Mixtape
         </InternalLink>
 
@@ -109,19 +81,13 @@ export default function About({ theme }: ThemeProps) {
         <div className={styles.grid}>
           <div className={styles.gridItem}>
             <img
-              alt="Dane"
-              className={classnames(styles.dane, { [styles.dark]: isDarkMode })}
+              alt="Tyler Driscoll"
+              className={styles.dane}
               src="/tyler.jpg"
             />
             <p className="description">
               <b>
-                <a
-                  href="https://twitter.com/NerdAtWar"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Tyler Driscoll
-                </a>
+                <TextLink href="https://twitter.com/NerdAtWar">Tyler Driscoll</TextLink>
               </b>
               <br />
               Born in the cold of Michigan and shown Star Wars by his father;
@@ -132,19 +98,13 @@ export default function About({ theme }: ThemeProps) {
 
           <div className={styles.gridItem}>
             <img
-              alt="Dane"
-              className={classnames(styles.dane, { [styles.dark]: isDarkMode })}
+              alt="Ben Lundsten"
+              className={styles.dane}
               src="/ben.jpg"
             />
             <p className="description">
               <b>
-                <a
-                  href="https://twitter.com/benlundsten"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Ben Lundsten
-                </a>
+                <TextLink href="https://twitter.com/benlundsten">Ben Lundsten</TextLink>
               </b>
               <br />A father of two future superheroes and a victim of male
               pattern baldness. His specialties are Halo 1 and films you've
@@ -154,19 +114,13 @@ export default function About({ theme }: ThemeProps) {
 
           <div className={styles.gridItem}>
             <img
-              alt="Dane"
-              className={classnames(styles.dane, { [styles.dark]: isDarkMode })}
+              alt="Josh Wierschke"
+              className={styles.dane}
               src="/josh.jpg"
             />
             <p className="description">
               <b>
-                <a
-                  href="https://twitter.com/JoshWWhat"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Josh Wierschke
-                </a>
+                <TextLink href="https://twitter.com/JoshWWhat">Josh Wierschke</TextLink>
               </b>
               <br />
               Your friendly neighborhood Josh has been reading comics since
@@ -177,18 +131,12 @@ export default function About({ theme }: ThemeProps) {
           <div className={styles.gridItem}>
             <img
               alt="Dane"
-              className={classnames(styles.dane, { [styles.dark]: isDarkMode })}
+              className={styles.dane}
               src="/dane.jpg"
             />
             <p className="description">
               <b>
-                <a
-                  href="http://thirstycatcollection.blogspot.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Dane Christenson
-                </a>
+                <TextLink href="http://thirstycatcollection.blogspot.com/">Dane Christenson</TextLink>
               </b>
               <br />
               An unapologetic Sega fanboy from WI who always roots for the
@@ -198,50 +146,24 @@ export default function About({ theme }: ThemeProps) {
           </div>
         </div>
 
-        <hr className={classnames(styles.hr, { [styles.dark]: isDarkMode })} />
+        <Divider />
 
         <p className="description">
           In April 2020, we lost our friend and cohost, Dane, who filled every
           room he entered with joy and laughter. He loved long-forgotten movies
           and video games and was a driving force behind this podcast's
           existence. He also{" "}
-          <a
-            className={classnames(styles.link, { [styles.dark]: isDarkMode })}
-            href="http://thirstycatcollection.blogspot.com/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            blogged
-          </a>{" "}
+          <TextLink href="http://thirstycatcollection.blogspot.com/">blogged</TextLink>{" "}
           about things he was passionate about and enjoyed{" "}
-          <a
-            className={classnames(styles.link, { [styles.dark]: isDarkMode })}
-            href="https://www.instagram.com/moon.beam.photo/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            photography
-          </a>
+          <TextLink href="https://www.instagram.com/moon.beam.photo/">photography</TextLink>
           .
         </p>
-        <img
-          alt="Dane"
-          className={classnames(styles.dane, { [styles.dark]: isDarkMode })}
-          src="/dane.jpg"
-        />
+        <img alt="Dane" className={styles.dane} src="/dane.jpg" />
         <p className="description">We will miss him.</p>
       </main>
 
-      <Footer isDarkMode={isDarkMode} />
+      <Footer />
 
-      <FloatingActionButton className={styles.darkModeSwitch} top>
-        <Button
-          isDarkMode={isDarkMode}
-          onClick={() => setIsDarkMode((isDarkMode) => !isDarkMode)}
-        >
-          {isDarkMode ? "Light Mode" : "Dark Mode"}
-        </Button>
-      </FloatingActionButton>
     </div>
   );
 }

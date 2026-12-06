@@ -1,5 +1,4 @@
 import React from "react";
-import classnames from "classnames";
 import { Formik, FormikErrors } from "formik";
 
 import Button from "../components/button";
@@ -14,8 +13,10 @@ interface FormValues {
   message: string;
 }
 
-export default function Form({ isDarkMode }: { isDarkMode?: boolean }) {
+export default function Form() {
   const [successMessage, setSuccessMessage] = React.useState("");
+  // Unique per instance so the guidebook can render the form twice.
+  const id = React.useId();
 
   return (
     <Formik<FormValues>
@@ -64,85 +65,97 @@ export default function Form({ isDarkMode }: { isDarkMode?: boolean }) {
         isValid,
       }) => (
         <form
-          className={classnames(styles.form, { [styles.dark]: isDarkMode })}
+          className={styles.form}
           onSubmit={handleSubmit}
         >
-          <label className={styles.label} htmlFor="recommendation">
+          <label className={styles.label} htmlFor={`${id}-recommendation`}>
             Recommendation
           </label>
           <input
             className={styles.input}
             maxLength={48}
-            id="recommendation"
+            id={`${id}-recommendation`}
+            name="recommendation"
             onChange={handleChange}
             onBlur={handleBlur}
             value={values.recommendation}
           />
-          {errors.recommendation &&
-            touched.recommendation &&
-            errors.recommendation}
+          {errors.recommendation && touched.recommendation && (
+            <p className={styles.error}>{errors.recommendation}</p>
+          )}
 
-          <label className={styles.label} htmlFor="year">
+          <label className={styles.label} htmlFor={`${id}-year`}>
             Year
           </label>
           <input
             className={styles.input}
             maxLength={16}
-            id="year"
+            id={`${id}-year`}
+            name="year"
             onChange={handleChange}
             onBlur={handleBlur}
             value={values.year}
           />
-          {errors.year && touched.year && errors.year}
+          {errors.year && touched.year && (
+            <p className={styles.error}>{errors.year}</p>
+          )}
 
-          <label className={styles.label} htmlFor="medium">
+          <label className={styles.label} htmlFor={`${id}-medium`}>
             Medium
           </label>
           <input
             className={styles.input}
             maxLength={32}
-            id="medium"
+            id={`${id}-medium`}
+            name="medium"
             onChange={handleChange}
             onBlur={handleBlur}
             placeholder="Film, Book, Series..."
             value={values.medium}
           />
-          {errors.medium && touched.medium && errors.medium}
+          {errors.medium && touched.medium && (
+            <p className={styles.error}>{errors.medium}</p>
+          )}
 
-          <label className={styles.label} htmlFor="name">
+          <label className={styles.label} htmlFor={`${id}-name`}>
             Your Name
           </label>
           <input
             className={styles.input}
             maxLength={32}
-            id="name"
+            id={`${id}-name`}
+            name="name"
             onChange={handleChange}
             onBlur={handleBlur}
             value={values.name}
           />
-          {errors.name && touched.name && errors.name}
+          {errors.name && touched.name && (
+            <p className={styles.error}>{errors.name}</p>
+          )}
 
-          <label className={styles.label} htmlFor="message">
+          <label className={styles.label} htmlFor={`${id}-message`}>
             Message
           </label>
           <textarea
             className={styles.textarea}
             maxLength={140}
-            id="message"
+            id={`${id}-message`}
+            name="message"
             onChange={handleChange}
             onBlur={handleBlur}
             value={values.message}
           />
-          {errors.message && touched.message && errors.message}
+          {errors.message && touched.message && (
+            <p className={styles.error}>{errors.message}</p>
+          )}
 
           <Button
             disabled={isSubmitting || !isValid}
-            isDarkMode={isDarkMode}
             type="submit"
           >
             Submit
           </Button>
-          <p>{successMessage}</p>
+          <p role="status">{successMessage}</p>
         </form>
       )}
     </Formik>

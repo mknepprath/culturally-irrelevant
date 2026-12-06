@@ -23,22 +23,18 @@
 }
 
 .dialogOverlay {
-  background-color: var(--overlay);
+  background-color: var(--color-overlay);
+  /* Above floating action buttons. */
+  z-index: 100;
   animation: dialogOverlayFadeIn 0.2s ease-out;
-}
-.dialogOverlay.dark {
-  background-color: var(--overlay-dark);
-}
-@media (prefers-color-scheme: dark) {
-  .dialogOverlay {
-    background-color: var(--overlay-dark);
-  }
 }
 
 .dialog {
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border-radius: var(--border-radius);
   border: var(--border);
+  box-shadow: var(--shadow-2x);
+  color: var(--color-text);
   position: relative;
   animation: dialogPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -49,18 +45,11 @@
     animation: none;
   }
 }
-.dialog.dark {
-  background-color: var(--dark);
-}
-@media (prefers-color-scheme: dark) {
-  .dialog {
-    background-color: var(--dark);
-  }
-}
 
 .closeDialogButton {
   background-color: transparent;
   border: none;
+  color: var(--color-text);
   cursor: pointer;
   font-size: 2rem;
   font-weight: 500;
@@ -69,14 +58,11 @@
   position: absolute;
   right: 16px;
   top: 16px;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-.closeDialogButton.dark {
-  color: var(--white-dark);
+  transition: color var(--duration) ease, transform var(--duration) ease;
 }
 .closeDialogButton:hover,
-.closeDialogButton:focus,
+.closeDialogButton:focus-visible,
 .closeDialogButton:active {
-  color: var(--culturally-irrelevant-red);
+  color: var(--color-accent);
   transform: var(--translate-up);
 }

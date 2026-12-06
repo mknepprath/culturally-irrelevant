@@ -393,5 +393,6 @@ function isFunction(value) {
 
 export {
     Dialog,
+    DialogContent,
     DialogOverlay,
 };

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import classnames from "classnames";
 
 import {
-  Dialog as ReachDialog,
+  DialogContent as ReachDialogContent,
   DialogOverlay as ReachDialogOverlay,
 } from "./reach-dialog";
 import { VisuallyHidden } from "./reach-visually-hidden";
@@ -12,44 +11,37 @@ import styles from "./dialog.module.css";
 interface DialogProps {
   children?: ReactNode;
   close: () => void;
-  isDarkMode?: boolean;
   showDialog: boolean;
+  /**
+   * The dialog renders in a portal outside the page tree, so it can't inherit
+   * a scoped theme. Pass one to pin it; omit it to follow the site theme.
+   */
+  theme?: "light" | "dark";
   [key: string]: any;
 }
 
 export default function Dialog({
   children,
   close,
-  isDarkMode,
   showDialog,
+  theme,
   ...props
 }: DialogProps) {
   return (
     <ReachDialogOverlay
-      className={classnames(styles.dialogOverlay, {
-        [styles.dark]: isDarkMode,
-      })}
+      className={styles.dialogOverlay}
+      data-theme={theme}
       isOpen={showDialog}
       onDismiss={close}
     >
-      <ReachDialog
-        className={classnames(styles.dialog, { [styles.dark]: isDarkMode })}
-        isOpen={showDialog}
-        onDismiss={close}
-        {...props}
-      >
+      <ReachDialogContent className={styles.dialog} {...props}>
         {children}
 
-        <button
-          className={classnames(styles.closeDialogButton, {
-            [styles.dark]: isDarkMode,
-          })}
-          onClick={close}
-        >
+        <button className={styles.closeDialogButton} onClick={close}>
           <VisuallyHidden>Close</VisuallyHidden>
           <span aria-hidden>×</span>
         </button>
-      </ReachDialog>
+      </ReachDialogContent>
     </ReachDialogOverlay>
   );
 }

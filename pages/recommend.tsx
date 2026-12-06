@@ -3,13 +3,10 @@ import Head from "next/head";
 import Footer from "../components/footer";
 import Form from "../components/form";
 import InternalLink from "../components/internal-link";
-import type { ThemeProps } from "../libs/types";
 
 import styles from "./recommend.module.css";
 
-export default function Recommend({ theme }: ThemeProps) {
-  const [isDarkMode] = theme;
-
+export default function Recommend() {
   return (
     <div className="container" data-cy="recommend-page">
       <Head>
@@ -27,7 +24,7 @@ export default function Recommend({ theme }: ThemeProps) {
 
       <main>
         <div className={styles.linkWrapper}>
-          <InternalLink href="/" isDarkMode={isDarkMode}>
+          <InternalLink href="/">
             Go Home
           </InternalLink>
         </div>
@@ -39,10 +36,10 @@ export default function Recommend({ theme }: ThemeProps) {
           overlooked in movies, video games, comic books, etc!
         </p>
 
-        <Form isDarkMode={isDarkMode} />
+        <Form />
       </main>
 
-      <Footer isDarkMode={isDarkMode} />
+      <Footer />
     </div>
   );
 }
