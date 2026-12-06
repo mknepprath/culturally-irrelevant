@@ -10,7 +10,7 @@ export default function Swatch({ name }: { name: string }) {
         style={{ background: `var(${name})` }}
         aria-hidden
       />
-      <ComputedValue name={name} />
+      <ComputedValue color name={name} />
     </span>
   );
 }

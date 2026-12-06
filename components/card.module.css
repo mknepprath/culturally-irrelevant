@@ -30,7 +30,7 @@
 .card h3 {
   margin: 0 0 1rem 0;
   font-size: 1.5rem;
-  text-shadow: 0 0 0 var(--black-transparent);
+  text-shadow: 0 0 0 transparent;
   transition: transform var(--duration) ease;
 }
 
@@ -43,7 +43,7 @@
 .card.official:hover h3,
 .card.official:focus-visible h3,
 .card.official:active h3 {
-  text-shadow: 0 0.15rem 0 var(--black);
+  text-shadow: 0 0.15rem 0 var(--color-ink);
 }
 
 .card p {

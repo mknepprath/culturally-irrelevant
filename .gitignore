@@ -35,3 +35,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/
+# Only Linux visual baselines are committed (CI renders them).
+/tests/visual/__screenshots__/*
+!/tests/visual/__screenshots__/linux/

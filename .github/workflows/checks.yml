@@ -1,0 +1,87 @@
+name: checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  # Separate groups so labeling a PR does not cancel its lint and compare run.
+  group: checks-${{ github.head_ref }}-${{ github.event.action == 'labeled' }}
+  cancel-in-progress: true
+
+jobs:
+  lint-css:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:css
+
+  # Screenshots every guidebook specimen in both themes, under both page color
+  # schemes, against committed Linux baselines. See tests/visual/README.md.
+  visual:
+    if: github.event.action != 'labeled' || github.event.label.name == 'update-visual-snapshots'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      UPDATE: ${{ github.event.action == 'labeled' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A branch, not the merge commit, so updated baselines can be pushed.
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx next build
+
+      - name: Compare against baselines
+        if: env.UPDATE != 'true'
+        run: npx playwright test
+
+      - name: Update baselines
+        if: env.UPDATE == 'true'
+        run: npx playwright test --update-snapshots
+
+      # Pushes made with GITHUB_TOKEN don't trigger new workflow runs, so the
+      # visual check won't re-run on this commit; the next push compares
+      # against the updated baselines.
+      - name: Commit updated baselines
+        if: env.UPDATE == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/__screenshots__/linux
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged."
+          else
+            git commit -m "Update visual baselines"
+            git push
+          fi
+          # REST, not `gh pr edit`: that fails on this repo on a deprecated
+          # classic-Projects GraphQL field.
+          gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-visual-snapshots"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

@@ -144,7 +144,7 @@
 .chip {
   border-radius: 6px;
   /* Visible even when the swatch matches the cell background. */
-  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent);
   display: inline-block;
   flex: none;
   height: 1.75rem;

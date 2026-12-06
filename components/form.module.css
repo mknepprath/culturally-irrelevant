@@ -17,7 +17,7 @@
   background-color: var(--color-input-bg);
   border: var(--border);
   border-radius: var(--border-radius);
-  color: var(--black);
+  color: var(--color-input-text);
   /* Field colors are fixed light in both themes; keep UA bits (placeholder,
      caret, autofill) light too. */
   color-scheme: light;
@@ -35,7 +35,7 @@
 }
 
 .error {
-  color: var(--color-accent);
+  color: var(--color-error-text);
   font-weight: 500;
   margin: -8px 0 16px;
 }

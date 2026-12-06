@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "color-no-hex": [true, { "message": "Use a semantic token (var(--color-*)) instead of a literal color." }],
+    "color-named": ["never", { "message": "Use a semantic token (var(--color-*)) instead of a named color." }],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"],
+      { "message": "Use a semantic token (var(--color-*)) instead of a literal color." }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/.*/": [
+          "/var\\(--(black|dark|white|white-dark|highlight|highlight-dark|culturally-irrelevant-red|culturally-irrelevant-red-dark|error-red-dark|overlay|overlay-dark|divider|divider-dark)\\)/"
+        ]
+      },
+      { "message": "Primitive tokens are reserved for css/global.css. Use a semantic token (var(--color-*))." }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["css/global.css"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ]
+}

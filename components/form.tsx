@@ -13,7 +13,12 @@ interface FormValues {
   message: string;
 }
 
-export default function Form() {
+interface FormProps {
+  /** Mark every field touched so validation errors show immediately. */
+  showErrors?: boolean;
+}
+
+export default function Form({ showErrors }: FormProps) {
   const [successMessage, setSuccessMessage] = React.useState("");
   // Unique per instance so the guidebook can render the form twice.
   const id = React.useId();
@@ -27,6 +32,17 @@ export default function Form() {
         medium: "",
         message: "",
       }}
+      initialTouched={
+        showErrors
+          ? {
+              name: true,
+              recommendation: true,
+              year: true,
+              medium: true,
+              message: true,
+            }
+          : undefined
+      }
       validateOnMount
       validate={(values) => {
         const errors: FormikErrors<FormValues> = {};
