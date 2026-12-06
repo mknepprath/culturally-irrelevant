@@ -7,27 +7,74 @@
  * This lets the guidebook render any component in both themes side by side,
  * regardless of the theme of the page around it.
  *
- * Gotcha: a custom property that references a theme token resolves where it
- * is declared. Composite tokens that depend on theme tokens must therefore be
- * declared inside the theme blocks below, not in the primitive `:root` block.
+ * Color tokens use light-dark(), resolved against `color-scheme`, which each
+ * `[data-theme]` sets. They are declared on `:root, [data-theme]`, not just
+ * `:root`: Next's CSS compiler (Lightning CSS) polyfills light-dark() for the
+ * default browser targets with `--lightningcss-light/dark` toggle variables,
+ * and a custom property resolves its var()s where it is declared. Declaring
+ * the tokens on every themed element makes them re-resolve there, with the
+ * polyfill or with native light-dark().
+ *
+ * light-dark() only takes colors. The few non-color theme values are declared
+ * per theme further down.
+ *
+ * Components must use semantic tokens, never primitives or literal colors.
+ * Stylelint enforces this (see .stylelintrc.json).
  */
 
 :root {
+  color-scheme: light dark;
+
   /* Primitive palette */
   --black: #000000;
-  --black-transparent: rgba(0, 0, 0, 0);
   --dark: #1f1a19;
   --highlight: #ffe234;
   --highlight-dark: #2f294f;
   --culturally-irrelevant-red: #a90117;
   --culturally-irrelevant-red-dark: #312971;
+  --error-red-dark: #ff7a7a;
   --overlay: hsla(0, 100%, 100%, 0.9);
   --overlay-dark: hsla(0, 100%, 0%, 0.9);
   --white: #ffffff;
   --white-dark: #e5e5e5;
   --divider: #eaeaea;
   --divider-dark: #312725;
+}
 
+:root,
+[data-theme] {
+  /* Semantic colors: light-dark(<light>, <dark>) */
+  --color-bg: light-dark(var(--white), var(--dark));
+  --color-text: light-dark(var(--black), var(--white-dark));
+  --color-surface: light-dark(var(--white), var(--dark));
+  --color-surface-hover: light-dark(var(--highlight), var(--highlight-dark));
+  --color-brand: light-dark(
+    var(--culturally-irrelevant-red),
+    var(--culturally-irrelevant-red-dark)
+  );
+  --color-brand-border: light-dark(
+    var(--culturally-irrelevant-red),
+    var(--black)
+  );
+  --color-on-brand: var(--white);
+  --color-accent: light-dark(var(--culturally-irrelevant-red), var(--white-dark));
+  --color-link-hover: light-dark(var(--culturally-irrelevant-red), var(--white));
+  /* Red in both themes, so in dark mode errors are the only red on screen. */
+  --color-danger: var(--culturally-irrelevant-red);
+  --color-error-text: light-dark(
+    var(--culturally-irrelevant-red),
+    var(--error-red-dark)
+  );
+  --color-overlay: light-dark(var(--overlay), var(--overlay-dark));
+  --color-divider: light-dark(var(--divider), var(--divider-dark));
+  --color-input-bg: light-dark(var(--white), var(--white-dark));
+  --color-input-text: var(--black);
+  --color-code-bg: light-dark(var(--highlight), var(--highlight-dark));
+  /* Borders and shadows are black in both themes. */
+  --color-ink: var(--black);
+}
+
+:root {
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
@@ -43,84 +90,44 @@
   --spacing-2xl: 4rem;
   --spacing-3xl: 6rem;
 
-  /* Shape & depth (ink is black in both themes) */
+  /* Shape & depth */
   --border-width: 4px;
-  --border: var(--border-width) solid var(--black);
+  --border: var(--border-width) solid var(--color-ink);
   --border-radius: 10px;
-  --shadow: 8px 8px 0 var(--black);
-  --shadow-sm: 4px 4px 0 var(--black);
-  --shadow-2x: 16px 16px 0 var(--black);
+  --shadow: 8px 8px 0 var(--color-ink);
+  --shadow-sm: 4px 4px 0 var(--color-ink);
+  --shadow-2x: 16px 16px 0 var(--color-ink);
 
   /* Motion */
   --duration: 0.15s;
   --translate-up: translate(0, -2px);
 }
 
-:root,
 [data-theme="light"] {
   color-scheme: light;
-  --color-bg: var(--white);
-  --color-text: var(--black);
-  --color-surface: var(--white);
-  --color-surface-hover: var(--highlight);
-  --color-brand: var(--culturally-irrelevant-red);
-  --color-brand-border: var(--culturally-irrelevant-red);
-  --color-on-brand: var(--white);
-  --color-accent: var(--culturally-irrelevant-red);
-  --color-link-hover: var(--culturally-irrelevant-red);
-  --color-danger: var(--culturally-irrelevant-red);
-  --color-overlay: var(--overlay);
-  --color-divider: var(--divider);
-  --color-input-bg: var(--white);
-  --color-code-bg: var(--highlight);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Non-color theme values. Keep the two dark blocks in sync. */
+:root,
+[data-theme="light"] {
   --link-decoration: none;
   --image-filter: none;
   --badge-size: 32px;
   --display-light: inline;
   --display-dark: none;
 }
-
 [data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: var(--dark);
-  --color-text: var(--white-dark);
-  --color-surface: var(--dark);
-  --color-surface-hover: var(--highlight-dark);
-  --color-brand: var(--culturally-irrelevant-red-dark);
-  --color-brand-border: var(--black);
-  --color-on-brand: var(--white);
-  --color-accent: var(--white-dark);
-  --color-link-hover: var(--white);
-  --color-danger: var(--highlight-dark);
-  --color-overlay: var(--overlay-dark);
-  --color-divider: var(--divider-dark);
-  --color-input-bg: var(--white-dark);
-  --color-code-bg: var(--highlight-dark);
   --link-decoration: underline;
   --image-filter: grayscale(95%);
   --badge-size: 40px;
   --display-light: none;
   --display-dark: inline;
 }
-
-/* Keep in sync with [data-theme="dark"]. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-bg: var(--dark);
-    --color-text: var(--white-dark);
-    --color-surface: var(--dark);
-    --color-surface-hover: var(--highlight-dark);
-    --color-brand: var(--culturally-irrelevant-red-dark);
-    --color-brand-border: var(--black);
-    --color-on-brand: var(--white);
-    --color-accent: var(--white-dark);
-    --color-link-hover: var(--white);
-    --color-danger: var(--highlight-dark);
-    --color-overlay: var(--overlay-dark);
-    --color-divider: var(--divider-dark);
-    --color-input-bg: var(--white-dark);
-    --color-code-bg: var(--highlight-dark);
     --link-decoration: underline;
     --image-filter: grayscale(95%);
     --badge-size: 40px;

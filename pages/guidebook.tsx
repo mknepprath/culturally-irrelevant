@@ -41,11 +41,17 @@ const COLOR_TOKENS: Token[] = [
     usage: "Text links, dividers, inline loader, form errors",
   },
   { name: "--color-link-hover", usage: "Text link hover" },
-  { name: "--color-danger", usage: "Error message surface" },
+  {
+    name: "--color-danger",
+    usage: "Error message surface; the only red in dark mode",
+  },
+  { name: "--color-error-text", usage: "Form validation errors" },
   { name: "--color-overlay", usage: "Dialog scrim" },
   { name: "--color-divider", usage: "Footer rule, hairlines" },
-  { name: "--color-input-bg", usage: "Text fields (text stays black)" },
+  { name: "--color-input-bg", usage: "Text fields" },
+  { name: "--color-input-text", usage: "Text field text" },
   { name: "--color-code-bg", usage: "Inline code" },
+  { name: "--color-ink", usage: "Borders and shadows" },
 ];
 
 const VALUE_TOKENS: Token[] = [
@@ -72,6 +78,7 @@ const PRIMITIVES = [
   "--divider-dark",
   "--overlay",
   "--overlay-dark",
+  "--error-red-dark",
 ];
 
 const SPACING = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
@@ -196,10 +203,22 @@ export default function Guidebook() {
               fit that border, links gain underlines, and photos go grayscale.
             </li>
             <li>
-              Tokens that depend on the theme must be declared inside the theme
-              blocks in <code>css/global.css</code>. A custom property resolves
-              where it is declared, so one defined on <code>:root</code> would
-              not follow a nested <code>data-theme</code>.
+              Color tokens are declared once with{" "}
+              <code>light-dark(&lt;light&gt;, &lt;dark&gt;)</code>. It resolves
+              against the <code>color-scheme</code> of the element using the
+              token, which <code>data-theme</code> sets. Non-color theme values
+              (badge size, link underline, image filter) can't use it and are
+              declared per theme.
+            </li>
+            <li>
+              Component CSS may only use semantic tokens. Stylelint rejects
+              literal colors and primitive tokens outside{" "}
+              <code>css/global.css</code>.
+            </li>
+            <li>
+              Visual tests screenshot every pane on this page with the page in
+              light mode and in dark mode, against the same baseline. A
+              component that changes with the page around it fails.
             </li>
           </ul>
         </section>
@@ -224,7 +243,7 @@ export default function Guidebook() {
                   style={{ background: `var(${name})` }}
                 />
                 <code>{name}</code>
-                <ComputedValue name={name} />
+                <ComputedValue color name={name} />
               </div>
             ))}
           </div>
@@ -535,10 +554,16 @@ export default function Guidebook() {
           <p>
             Fields share the ink border and radius. Field colors stay light in
             both themes for legibility. Errors appear after a field is touched,
-            and submit stays disabled until required fields are filled.
+            and submit stays disabled until required fields are filled. Error
+            text uses <code>--color-error-text</code>, which stays distinct from
+            body text in dark mode.
           </p>
           <Specimen>
             <Form />
+          </Specimen>
+          <h3>Error state</h3>
+          <Specimen>
+            <Form showErrors />
           </Specimen>
         </section>
 

@@ -7,7 +7,7 @@
   background-color: var(--color-input-bg);
   border: var(--border);
   border-radius: var(--border-radius);
-  color: var(--black);
+  color: var(--color-input-text);
   color-scheme: light;
   font-family: var(--font-sans);
   font-size: 1rem;

@@ -8,7 +8,10 @@
     "start": "next start",
     "test": "npm run cypress:run",
     "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run",
+    "lint:css": "stylelint \"**/*.css\"",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
     "airtable": "^0.12.2",
@@ -23,10 +26,12 @@
     "swr": "^2.5.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "cypress": "^16.4.0",
+    "stylelint": "^18.2.0",
     "typescript": "^7.0.2"
   }
 }

@@ -23,7 +23,10 @@ interface SpecimenProps {
  */
 export default function Specimen({ children, wide, center }: SpecimenProps) {
   return (
-    <div className={classnames(styles.specimen, { [styles.wide]: wide })}>
+    <div
+      className={classnames(styles.specimen, { [styles.wide]: wide })}
+      data-specimen
+    >
       {THEMES.map((theme) => (
         <div
           className={classnames(styles.pane, { [styles.center]: center })}
