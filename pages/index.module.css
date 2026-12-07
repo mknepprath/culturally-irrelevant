@@ -38,7 +38,7 @@
   height: 288px;
   margin-bottom: 48px;
   object-fit: contain;
-  transition: background-color var(--duration) ease;
+  transition: background-color var(--duration) var(--ease);
   width: 288px;
 }
 .logo:hover {

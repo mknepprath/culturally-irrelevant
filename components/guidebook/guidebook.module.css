@@ -249,8 +249,8 @@
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   cursor: default;
-  transition: background-color var(--duration) ease,
-    box-shadow var(--duration) ease, transform var(--duration) ease;
+  transition: background-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 .shapeLift:hover {
   background-color: var(--color-surface-hover);

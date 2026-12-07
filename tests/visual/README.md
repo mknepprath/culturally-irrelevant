@@ -22,3 +22,9 @@ Font rendering differs by OS, so baselines live under
   to create untracked `darwin/` baselines, then `npm run test:visual` while
   iterating. To reuse an existing Chromium instead of downloading Playwright's,
   set `CHROMIUM_PATH` to its executable.
+
+## Accessibility
+
+`tests/a11y/pages.spec.ts` runs axe (WCAG 2.2 A and AA rules) on each page in
+light and dark mode, in the same CI job. Run it locally with
+`npm run test:a11y` after `npx next build`.

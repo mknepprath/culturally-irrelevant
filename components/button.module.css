@@ -9,8 +9,8 @@
   font-size: 1rem;
   font-weight: 500;
   padding: 0.75rem;
-  transition: background-color var(--duration) ease,
-    box-shadow var(--duration) ease, transform var(--duration) ease;
+  transition: background-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 .button:hover,
 .button:focus-visible,

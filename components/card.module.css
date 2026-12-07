@@ -8,9 +8,9 @@
   text-align: left;
   text-decoration: none;
   transform: translate(0, 0);
-  transition: color var(--duration) ease, border-color var(--duration) ease,
-    box-shadow var(--duration) ease, transform var(--duration) ease,
-    background-color var(--duration) ease;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
 }
 
 /* Podcast recommendation. Dark mode trades the red border for ink. */
@@ -31,13 +31,20 @@
   margin: 0 0 1rem 0;
   font-size: 1.5rem;
   text-shadow: 0 0 0 transparent;
-  transition: transform var(--duration) ease;
+  transition: transform var(--duration) var(--ease);
 }
 
 .card:hover h3,
 .card:focus-visible h3,
 .card:active h3 {
   transform: rotate(-2deg) scale(1.1) translate(8px, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover h3,
+  .card:focus-visible h3,
+  .card:active h3 {
+    transform: none;
+  }
 }
 
 .card.official:hover h3,
@@ -71,8 +78,8 @@
   text-align: center;
   top: -8px;
   width: var(--badge-size);
-  transition: right var(--duration) ease, opacity var(--duration) ease,
-    transform var(--duration) ease;
+  transition: right var(--duration) var(--ease), opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
 }
 @media (min-width: 600px) {
   .card .externalLink {

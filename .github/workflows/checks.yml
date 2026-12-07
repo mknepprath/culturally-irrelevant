@@ -26,7 +26,8 @@ jobs:
       - run: npm run lint:css
 
   # Screenshots every guidebook specimen in both themes, under both page color
-  # schemes, against committed Linux baselines. See tests/visual/README.md.
+  # schemes, against committed Linux baselines (tests/visual/README.md), and
+  # runs axe on each page in both color schemes (tests/a11y).
   visual:
     if: github.event.action != 'labeled' || github.event.label.name == 'update-visual-snapshots'
     runs-on: ubuntu-latest
@@ -48,13 +49,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx next build
 
-      - name: Compare against baselines
+      - name: Compare against baselines and run axe
         if: env.UPDATE != 'true'
         run: npx playwright test
 
       - name: Update baselines
         if: env.UPDATE == 'true'
-        run: npx playwright test --update-snapshots
+        run: npx playwright test tests/visual --update-snapshots
 
       # Pushes made with GITHUB_TOKEN don't trigger new workflow runs, so the
       # visual check won't re-run on this commit; the next push compares
