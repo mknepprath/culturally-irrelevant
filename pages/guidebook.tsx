@@ -52,10 +52,10 @@ const COLOR_TOKENS: Token[] = [
   { name: "--color-input-text", usage: "Text field text" },
   { name: "--color-code-bg", usage: "Inline code" },
   { name: "--color-ink", usage: "Borders and shadows" },
+  { name: "--color-focus", usage: "Keyboard focus ring (--focus-ring)" },
 ];
 
 const VALUE_TOKENS: Token[] = [
-  { name: "--link-decoration", usage: "Text links are underlined in dark mode" },
   { name: "--image-filter", usage: "Photos go grayscale in dark mode" },
   {
     name: "--badge-size",
@@ -84,12 +84,13 @@ const PRIMITIVES = [
 const SPACING = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
 
 const MOTION = [
-  ["Lift", "Buttons, links, cards: shadow 8px → 16px, up 2px", "0.15s ease"],
-  ["Headline tilt", "Card title rotates −2°, scales 1.1 on hover", "0.15s ease"],
-  ["Badge swing", "Card link badge rotates in from −25° and fades in", "0.15s ease"],
+  ["Lift", "Buttons, links, cards: shadow 8px → 16px, up 2px", "--duration --ease"],
+  ["Headline tilt", "Card title rotates −2°, scales 1.1 on hover", "--duration --ease"],
+  ["Badge swing", "Card link badge rotates in from −25° and fades in", "--duration --ease"],
   ["Shake", "Loading messages, inline loader, logo hover", "0.2–1s, infinite"],
-  ["Pop in", "Dialog overshoots to 1.03 and settles", "0.35s spring"],
-  ["Theme fade", "Background and text color on theme change", "0.15s ease"],
+  ["Scrim fade", "Dialog overlay fades in", "--duration-fade --ease-out"],
+  ["Pop in", "Dialog overshoots to 1.03 and settles", "--duration-pop --ease-spring"],
+  ["Theme fade", "Background and text color on theme change", "--duration --ease"],
 ];
 
 const SECTIONS = [
@@ -200,20 +201,25 @@ export default function Guidebook() {
             <li>
               Dark mode is not a 1:1 color swap. Red becomes purple, brand
               surfaces trade their red border for ink, the link badge grows to
-              fit that border, links gain underlines, and photos go grayscale.
+              fit that border, and photos go grayscale.
             </li>
             <li>
               Color tokens are declared once with{" "}
               <code>light-dark(&lt;light&gt;, &lt;dark&gt;)</code>. It resolves
               against the <code>color-scheme</code> of the element using the
               token, which <code>data-theme</code> sets. Non-color theme values
-              (badge size, link underline, image filter) can't use it and are
+              (badge size, image filter) can't use it and are
               declared per theme.
             </li>
             <li>
               Component CSS may only use semantic tokens. Stylelint rejects
               literal colors and primitive tokens outside{" "}
               <code>css/global.css</code>.
+            </li>
+            <li>
+              Element defaults in <code>css/global.css</code> sit in{" "}
+              <code>@layer base</code>, so any component rule overrides them
+              without a specificity fight.
             </li>
             <li>
               Visual tests screenshot every pane on this page with the page in
@@ -258,14 +264,16 @@ export default function Guidebook() {
           </p>
           <Specimen wide>
             <div className={styles.typeSample}>
-              <span className={styles.typeMeta}>.title · 4rem / 1.6rem mobile</span>
+              <span className={styles.typeMeta}>
+                .title · --font-size-title, 1.6rem → 4rem fluid
+              </span>
               <h1 className="title" style={{ textAlign: "left" }}>
                 Recommendation Board
               </h1>
             </div>
             <div className={styles.typeSample}>
               <span className={styles.typeMeta}>
-                .description · 1.5rem / 1.2rem mobile
+                .description · --font-size-lead, 1.2rem → 1.5rem fluid
               </span>
               <p className="description" style={{ textAlign: "left", margin: 0 }}>
                 Four friends shared the unseen, unplayed, and unread.
@@ -339,9 +347,12 @@ export default function Guidebook() {
         <section className={styles.section} id="motion">
           <h2>Motion</h2>
           <p>
-            Quick and springy. Interaction feedback runs at{" "}
-            <code>--duration</code> (0.15s). Shakes and the dialog pop are
-            switched off under <code>prefers-reduced-motion</code>.
+            Quick and springy. Transitions and dialog animations use the{" "}
+            <code>--duration*</code> and <code>--ease*</code> tokens; Stylelint
+            rejects literal timings there. Under{" "}
+            <code>prefers-reduced-motion</code>, shakes, the dialog pop, the
+            2px lift (<code>--translate-up</code>), and the headline tilt are
+            switched off.
           </p>
           <div className={styles.tableWrapper}>
             <table className={styles.table}>
@@ -410,7 +421,9 @@ export default function Guidebook() {
           <p>
             Flexible width, bold and rounded. Hover and keyboard focus fill with{" "}
             <code>--color-surface-hover</code> and lift. Disabled buttons drop
-            to a small shadow and stay put.
+            to a small shadow and stay put. Keyboard focus on any element also
+            draws <code>--focus-ring</code>, offset 3px, in{" "}
+            <code>--color-focus</code>.
           </p>
           <Specimen>
             <div className={styles.row}>
@@ -426,8 +439,8 @@ export default function Guidebook() {
             <code>InternalLink</code> wraps <code>next/link</code> for
             client-side routing, and <code>ExternalLink</code> is a plain
             anchor. Both look like a full-width button. <code>TextLink</code>{" "}
-            is for links inside running text: accent-colored, and underlined in
-            dark mode.
+            is for links inside running text: accent-colored and always
+            underlined, since color alone can't mark a link (WCAG 1.4.1).
           </p>
           <Specimen>
             <InternalLink className={styles.fill} href="/">

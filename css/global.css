@@ -72,6 +72,13 @@
   --color-code-bg: light-dark(var(--highlight), var(--highlight-dark));
   /* Borders and shadows are black in both themes. */
   --color-ink: var(--black);
+  --color-focus: light-dark(
+    var(--culturally-irrelevant-red),
+    var(--highlight)
+  );
+
+  /* Uses a color token, so it must be declared here too (see above). */
+  --focus-ring: 3px solid var(--color-focus);
 }
 
 :root {
@@ -80,6 +87,9 @@
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   --font-mono: Menlo, Monaco, Lucida Console, Liberation Mono,
     DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+  /* Fluid between 375px and 900px viewports. */
+  --font-size-title: clamp(1.6rem, 7.3vw - 0.11rem, 4rem);
+  --font-size-lead: clamp(1.2rem, 0.91vw + 0.99rem, 1.5rem);
 
   /* Spacing */
   --spacing-xs: 0.5rem;
@@ -98,9 +108,23 @@
   --shadow-sm: 4px 4px 0 var(--color-ink);
   --shadow-2x: 16px 16px 0 var(--color-ink);
 
+  /* Focus */
+  --focus-ring-offset: 3px;
+
   /* Motion */
   --duration: 0.15s;
+  --duration-fade: 0.2s;
+  --duration-pop: 0.35s;
+  --ease: ease;
+  --ease-out: ease-out;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --translate-up: translate(0, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --translate-up: none;
+  }
 }
 
 [data-theme="light"] {
@@ -113,14 +137,12 @@
 /* Non-color theme values. Keep the two dark blocks in sync. */
 :root,
 [data-theme="light"] {
-  --link-decoration: none;
   --image-filter: none;
   --badge-size: 32px;
   --display-light: inline;
   --display-dark: none;
 }
 [data-theme="dark"] {
-  --link-decoration: underline;
   --image-filter: grayscale(95%);
   --badge-size: 40px;
   --display-light: none;
@@ -128,7 +150,6 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --link-decoration: underline;
     --image-filter: grayscale(95%);
     --badge-size: 40px;
     --display-light: none;
@@ -136,21 +157,123 @@
   }
 }
 
-/* :where() keeps this at zero specificity so components can override it. */
-html,
-body,
-:where([data-theme]) {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  transition: background-color var(--duration) ease,
-    color var(--duration) ease;
-}
+/*
+ * Element defaults. Unlayered styles, including every CSS module, beat
+ * layered ones regardless of specificity or load order, so components can
+ * override anything here.
+ */
+@layer base {
+  html,
+  body,
+  [data-theme] {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: var(--font-sans);
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+
+  main {
+    padding: var(--spacing-2xl) 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+    gap: var(--spacing-lg);
+  }
+  @media (min-width: 600px) {
+    main {
+      padding: var(--spacing-3xl) 0;
+      gap: var(--spacing-xl);
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  code {
+    background: var(--color-code-bg);
+    border-radius: 6px;
+    padding: 0.2rem 0.4rem;
+    font-family: var(--font-mono);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .container {
+    min-height: 100vh;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  @media (min-width: 600px) {
+    .container {
+      padding: 0 0.5rem;
+    }
+  }
+
+  .title {
+    margin: 0;
+    line-height: 1.15;
+    font-size: var(--font-size-title);
+  }
+
+  .title,
+  .description {
+    text-align: center;
+  }
+
+  .description {
+    line-height: 1.3;
+    font-size: var(--font-size-lead);
+  }
+  @media (min-width: 600px) {
+    .description {
+      line-height: 1.4;
+    }
+  }
+
+  /* reach-dialog */
+  /* Used to detect in JavaScript if apps have loaded styles or not. */
+  :root {
+    --reach-dialog: 1;
+  }
+
+  [data-reach-dialog-overlay] {
+    background: hsla(0, 0%, 0%, 0.33);
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: auto;
+  }
+
+  [data-reach-dialog-content] {
+    width: min(640px, calc(100vw - 2rem));
+    margin: 10vh auto;
+    padding: 2rem;
+    outline: none;
+  }
 }
 
 .light-only {
@@ -158,103 +281,6 @@ body {
 }
 .dark-only {
   display: var(--display-dark);
-}
-
-main {
-  padding: var(--spacing-2xl) 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  max-width: 800px;
-  gap: var(--spacing-lg);
-}
-@media (min-width: 600px) {
-  main {
-    padding: var(--spacing-3xl) 0;
-    gap: var(--spacing-xl);
-  }
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-code {
-  background: var(--color-code-bg);
-  border-radius: 6px;
-  padding: 0.2rem 0.4rem;
-  font-family: var(--font-mono);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.container {
-  min-height: 100vh;
-  padding: 0 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-@media (min-width: 600px) {
-  .container {
-    padding: 0 0.5rem;
-  }
-}
-
-.title {
-  margin: 0;
-  line-height: 1.15;
-  font-size: 1.6rem;
-}
-@media (min-width: 600px) {
-  .title {
-    font-size: 4rem;
-  }
-}
-
-.title,
-.description {
-  text-align: center;
-}
-
-.description {
-  line-height: 1.3;
-  font-size: 1.2rem;
-}
-@media (min-width: 600px) {
-  .description {
-    line-height: 1.4;
-    font-size: 1.5rem;
-  }
-}
-
-/* reach-dialog */
-/* Used to detect in JavaScript if apps have loaded styles or not. */
-:root {
-  --reach-dialog: 1;
-}
-
-[data-reach-dialog-overlay] {
-  background: hsla(0, 0%, 0%, 0.33);
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: auto;
-}
-
-[data-reach-dialog-content] {
-  width: min(640px, calc(100vw - 2rem));
-  margin: 10vh auto;
-  padding: 2rem;
-  outline: none;
 }
 
 /* Spacing utilities */

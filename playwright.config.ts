@@ -2,16 +2,16 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3456;
 
-// Visual regression tests for the guidebook. The guidebook is static (no API
-// calls), so it runs against a local production build, not a deployment.
+// Visual regression tests for the guidebook (tests/visual) and axe
+// accessibility checks (tests/a11y), against a local production build.
 //
 // Baselines are platform-specific (font rendering differs), so the platform is
 // in the snapshot path. Only Linux baselines are committed; CI generates them.
 // See tests/visual/README.md.
 export default defineConfig({
-  testDir: "tests/visual",
+  testDir: "tests",
   snapshotPathTemplate:
-    "{testDir}/__screenshots__/{platform}/{testFilePath}/{arg}{ext}",
+    "{testDir}/visual/__screenshots__/{platform}/{testFileName}/{arg}{ext}",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",

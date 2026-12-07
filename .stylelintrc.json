@@ -1,23 +1,58 @@
 {
   "rules": {
-    "color-no-hex": [true, { "message": "Use a semantic token (var(--color-*)) instead of a literal color." }],
-    "color-named": ["never", { "message": "Use a semantic token (var(--color-*)) instead of a named color." }],
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a semantic token (var(--color-*)) instead of a literal color."
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "message": "Use a semantic token (var(--color-*)) instead of a named color."
+      }
+    ],
     "function-disallowed-list": [
-      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"],
-      { "message": "Use a semantic token (var(--color-*)) instead of a literal color." }
+      [
+        "rgb",
+        "rgba",
+        "hsl",
+        "hsla",
+        "hwb",
+        "lab",
+        "lch",
+        "oklab",
+        "oklch"
+      ],
+      {
+        "message": "Use a semantic token (var(--color-*)) instead of a literal color."
+      }
     ],
     "declaration-property-value-disallowed-list": [
       {
         "/.*/": [
           "/var\\(--(black|dark|white|white-dark|highlight|highlight-dark|culturally-irrelevant-red|culturally-irrelevant-red-dark|error-red-dark|overlay|overlay-dark|divider|divider-dark)\\)/"
+        ],
+        "/^transition/": [
+          "/(?<![-\\w])(ease|ease-in|ease-out|ease-in-out|linear)\\b/",
+          "/cubic-bezier/",
+          "/(?<![-\\w])[\\d.]+m?s\\b/"
+        ],
+        "/^animation/": [
+          "/(?<![-\\w])(ease|ease-in|ease-out|ease-in-out|linear)\\b/",
+          "/cubic-bezier/"
         ]
       },
-      { "message": "Primitive tokens are reserved for css/global.css. Use a semantic token (var(--color-*))." }
+      {
+        "message": "Use semantic tokens: var(--color-*) for color, var(--duration*) and var(--ease*) for motion. Primitives are reserved for css/global.css."
+      }
     ]
   },
   "overrides": [
     {
-      "files": ["css/global.css"],
+      "files": [
+        "css/global.css"
+      ],
       "rules": {
         "color-no-hex": null,
         "color-named": null,
