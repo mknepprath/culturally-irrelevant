@@ -1,5 +1,8 @@
 describe("Home", () => {
+  beforeEach(() => cy.stubAirtable());
+
   before(() => {
+    cy.stubAirtable();
     cy.visit("/");
   });
 

@@ -1,5 +1,4 @@
 import Head from "next/head";
-import useSWR from "swr";
 
 import Divider from "../components/divider";
 import Footer from "../components/footer";
@@ -7,25 +6,21 @@ import InlineLoader from "../components/inline-loader";
 import InternalLink from "../components/internal-link";
 import TextLink from "../components/text-link";
 
-import fetcher from "../libs/fetch";
 import randomInteger from "../libs/random-integer";
-import type { Recommendation } from "../libs/types";
+import { useRecommendations } from "../libs/use-airtable";
 
 import styles from "./about.module.css";
 
 export default function About() {
-  const { data: recommendations, error } = useSWR<Recommendation[]>(
-    "/api/recommendations",
-    fetcher
-  );
+  const { recommendations, unavailable } = useRecommendations();
 
   const podcastRecommendations = recommendations
-    ? recommendations.filter((rec) => rec.isOfficial)
+    ? recommendations.filter((rec) => rec.isOfficial && rec.name)
     : [];
   const index = randomInteger(0, podcastRecommendations.length - 1);
   const recommendationString = podcastRecommendations.length
     ? `, like that time
-  ${podcastRecommendations[index].name.split(" ")[0]} brought
+  ${podcastRecommendations[index].name?.split(" ")[0]} brought
   ${podcastRecommendations[index].recommendation}`
     : "";
 
@@ -64,7 +59,7 @@ export default function About() {
           {`We are Culturally Irrelevant, a now-defunct podcast hosted by four friends
           who shared overlooked goodies in pop culture with each other
           and our listeners${recommendationString}`}
-          {recommendations ? "." : <InlineLoader />}
+          {recommendations || unavailable ? "." : <InlineLoader />}
         </p>
 
         <InternalLink cypressattr="mixtape-link" href="/mixtape">

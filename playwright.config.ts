@@ -2,8 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3456;
 
-// Visual regression tests for the guidebook (tests/visual) and axe
-// accessibility checks (tests/a11y), against a local production build.
+// Visual regression tests for the guidebook (tests/visual), axe accessibility
+// checks (tests/a11y), API route tests (tests/unit) and outage states
+// (tests/ui), against a local production build.
 //
 // Baselines are platform-specific (font rendering differs), so the platform is
 // in the snapshot path. Only Linux baselines are committed; CI generates them.
@@ -37,5 +38,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/guidebook`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Nothing listens here, so tests never spend the Airtable quota.
+    env: { AIRTABLE_API_URL: "http://127.0.0.1:9" },
   },
 });

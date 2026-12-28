@@ -1,43 +1,28 @@
-import Airtable from "airtable";
 import type { NextApiRequest, NextApiResponse } from "next";
 
+import { listRecords, sendCached } from "../../libs/airtable";
 import type { Clip } from "../../libs/types";
 
-Airtable.configure({
-  endpointUrl: "https://api.airtable.com",
-  apiKey: process.env.AIRTABLE_ACCESS_TOKEN,
-});
+// Airtable attachment URLs expire after about two hours, so clips can't be
+// cached or served stale for longer than that.
+const CACHE = {
+  cacheControl: "public, s-maxage=3600, stale-while-revalidate=3600",
+  maxStaleMs: 60 * 60 * 1000,
+};
 
-export default async (req: NextApiRequest, res: NextApiResponse) => {
-  const base = Airtable.base("app0uIxz4txpmmuCI");
-
-  let posts: Clip[] = [];
-
-  base("Clips")
-    .select({
+export default async (_: NextApiRequest, res: NextApiResponse) =>
+  sendCached(res, "player-clips", CACHE, async () => {
+    const records = await listRecords("Clips", {
       filterByFormula: "NOT({Clip} = '')",
       view: "Grid view",
-    })
-    .eachPage(
-      (records, fetchNextPage) => {
-        // This function will get called for each page of records.
-        records.forEach((record) => {
-          const name = record.get("Name") as any;
-          const clipArray = record.get("Clip") as any;
-          const episode = record.get("Episode") as any;
-          posts.unshift({ id: record.id, clip: clipArray[0], episode, name });
-        });
+    });
 
-        // If there are more records, this will get called again.
-        // If there are no more records, the next function will get called.
-        fetchNextPage();
-      },
-      (error) => {
-        if (error) {
-          console.error(error);
-        }
-
-        res.status(200).json(posts);
-      }
+    return records.reverse().map(
+      ({ id, fields }): Clip => ({
+        id,
+        clip: fields.Clip?.[0],
+        episode: fields.Episode,
+        name: fields.Name,
+      })
     );
-};
+  });

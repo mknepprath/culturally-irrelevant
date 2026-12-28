@@ -1,5 +1,8 @@
 describe("Recommend", () => {
+  beforeEach(() => cy.stubAirtable());
+
   before(() => {
+    cy.stubAirtable();
     cy.visit("/recommend");
   });
 

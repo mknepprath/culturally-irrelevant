@@ -1,5 +1,4 @@
 import Head from "next/head";
-import useSWR from "swr";
 
 import Footer from "../components/footer";
 import InternalLink from "../components/internal-link";
@@ -8,14 +7,13 @@ import Player from "../components/player";
 import TextLink from "../components/text-link";
 
 import { LOADING_MESSAGES } from "../libs/constants";
-import fetcher from "../libs/fetch";
 import shuffle from "../libs/shuffle";
-import type { Clip } from "../libs/types";
+import { useClips } from "../libs/use-airtable";
 
 import styles from "./mixtape.module.css";
 
 export default function Mixtape() {
-  const { data: clips } = useSWR<Clip[]>("/api/player-clips", fetcher);
+  const { clips, unavailable } = useClips();
 
   return (
     <div className="container">
@@ -56,10 +54,14 @@ export default function Mixtape() {
           .
         </p>
 
-        {clips ? (
+        {clips?.length ? (
           <div className={styles.player}>
             <Player clips={clips} />
           </div>
+        ) : unavailable || clips ? (
+          <Message>
+            The mixtape is temporarily unavailable. Please check back later.
+          </Message>
         ) : (
           <Message suppressHydrationWarning variant="loading">
             {shuffle(LOADING_MESSAGES)[0]}

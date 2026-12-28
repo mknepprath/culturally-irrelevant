@@ -15,7 +15,6 @@
     "test:a11y": "playwright test tests/a11y"
   },
   "dependencies": {
-    "airtable": "^0.12.2",
     "classnames": "^2.5.1",
     "formik": "^2.4.9",
     "isomorphic-unfetch": "^4.0.2",

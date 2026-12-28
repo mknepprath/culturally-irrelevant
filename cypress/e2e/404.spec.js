@@ -1,5 +1,8 @@
 describe("404", () => {
+  beforeEach(() => cy.stubAirtable());
+
   before(() => {
+    cy.stubAirtable();
     cy.visit({ url: "/bad-url", failOnStatusCode: false }); // Should fail
   });
 

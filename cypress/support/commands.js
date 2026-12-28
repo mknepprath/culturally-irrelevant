@@ -23,3 +23,9 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
+
+// Airtable has a monthly quota, so end-to-end runs never read from it.
+Cypress.Commands.add("stubAirtable", () => {
+  cy.intercept("GET", "/api/recommendations", { fixture: "recommendations.json" });
+  cy.intercept("GET", "/api/player-clips", { body: [] });
+});

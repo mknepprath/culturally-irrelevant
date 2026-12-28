@@ -1,5 +1,8 @@
 describe("Mixtape", () => {
+  beforeEach(() => cy.stubAirtable());
+
   before(() => {
+    cy.stubAirtable();
     cy.visit("/mixtape");
   });
 

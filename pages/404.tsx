@@ -1,20 +1,16 @@
 import Head from "next/head";
 import Link from "next/link";
-import useSWR from "swr";
 
 import InlineLoader from "../components/inline-loader";
 
 import randomInteger from "../libs/random-integer";
 
-import fetcher from "../libs/fetch";
 import type { Recommendation } from "../libs/types";
+import { useRecommendations } from "../libs/use-airtable";
 import styles from "./404.module.css";
 
 export default function Custom404() {
-  const { data: recommendations, error } = useSWR<Recommendation[]>(
-    "/api/recommendations",
-    fetcher
-  );
+  const { recommendations, unavailable } = useRecommendations();
 
   let rec: Recommendation | undefined;
 
@@ -41,6 +37,10 @@ export default function Custom404() {
         {rec ? (
           <p>
             Have you checked out <a href={rec.url}>{rec.recommendation}</a> yet?
+          </p>
+        ) : unavailable || recommendations ? (
+          <p>
+            <Link href="/">Head back home.</Link>
           </p>
         ) : (
           <InlineLoader className={styles.loader} />

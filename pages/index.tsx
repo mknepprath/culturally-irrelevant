@@ -1,7 +1,6 @@
 import React from "react";
 import Head from "next/head";
 import Link from "next/link";
-import useSWR from "swr";
 
 import Button from "../components/button";
 import Card from "../components/card";
@@ -15,11 +14,10 @@ import Message from "../components/message";
 import SearchBar from "../components/search-bar";
 
 import { LOADING_RECOMMENDATIONS } from "../libs/constants";
-import fetcher from "../libs/fetch";
 import filterRecommendations from "../libs/filter";
 import randomInteger from "../libs/random-integer";
 import shuffle from "../libs/shuffle";
-import type { Recommendation } from "../libs/types";
+import { useRecommendations } from "../libs/use-airtable";
 
 import styles from "./index.module.css";
 
@@ -31,12 +29,9 @@ export default function Home() {
   const [numberOfCards, setNumberOfCards] = React.useState(16);
 
   const [filter, setFilter] = React.useState("");
-  const { data: recommendations, error } = useSWR<Recommendation[]>(
-    "/api/recommendations",
-    fetcher
-  );
+  const { recommendations, isSaved, unavailable } = useRecommendations();
   const filteredRecommendations =
-    filter.toLowerCase() === "surprise me"
+    filter.toLowerCase() === "surprise me" && recommendations?.length
       ? [recommendations[randomInteger(0, recommendations.length - 1)]]
       : filterRecommendations(filter, recommendations);
 
@@ -115,13 +110,21 @@ export default function Home() {
           below.
         </p>
 
-        {error ? (
-          <Message className={styles.message} variant="error">
-            Failed to load recommendations
+        {unavailable ? (
+          <Message className={styles.message}>
+            Recommendations are temporarily unavailable. Please check back
+            later.
           </Message>
         ) : null}
 
-        {!recommendations && !error ? (
+        {isSaved ? (
+          <Message className={styles.message}>
+            Live recommendations are temporarily unavailable. Showing a saved
+            copy.
+          </Message>
+        ) : null}
+
+        {!recommendations && !unavailable ? (
           <Message
             className={styles.message}
             suppressHydrationWarning
@@ -131,7 +134,7 @@ export default function Home() {
           </Message>
         ) : null}
 
-        {recommendations && !error ? (
+        {recommendations ? (
           <>
             <SearchBar
               className={styles.filter}

@@ -20,6 +20,7 @@ interface FormProps {
 
 export default function Form({ showErrors }: FormProps) {
   const [successMessage, setSuccessMessage] = React.useState("");
+  const [errorMessage, setErrorMessage] = React.useState("");
   // Unique per instance so the guidebook can render the form twice.
   const id = React.useId();
 
@@ -53,21 +54,44 @@ export default function Form({ showErrors }: FormProps) {
         if (!values.name.trim()) errors.name = "Please enter your name.";
         return errors;
       }}
-      onSubmit={(values, { resetForm, setSubmitting }) => {
-        fetch("api/slack", {
+      onSubmit={async (values, { resetForm, setSubmitting }) => {
+        setSuccessMessage("");
+        setErrorMessage("");
+
+        let error = "";
+        try {
+          const response = await fetch("/api/recommendation", {
+            method: "POST",
+            body: JSON.stringify(values),
+            signal: AbortSignal.timeout(15000),
+          });
+          if (response.status === 503) {
+            error =
+              "Your recommendation didn't save. Submissions are temporarily unavailable, so please try again later.";
+          } else if (!response.ok) {
+            error = "Your recommendation didn't save. Please try again later.";
+          }
+        } catch {
+          error =
+            "We couldn't confirm that your recommendation saved. Please try again later.";
+        }
+
+        // Best effort, and it says whether the save worked.
+        fetch("/api/slack", {
           method: "POST",
-          body: JSON.stringify(values),
-        })
-        fetch("api/recommendation", {
-          method: "POST",
-          body: JSON.stringify(values),
-        }).then(() => {
-          resetForm();
-          setSubmitting(false);
-          setSuccessMessage(
-            `Thank you for your submission! It will be reviewed shortly.`
-          );
-        });
+          body: JSON.stringify({ ...values, saved: !error }),
+        }).catch(() => {});
+
+        setSubmitting(false);
+        if (error) {
+          // The fields are kept so nothing has to be retyped.
+          setErrorMessage(error);
+          return;
+        }
+        resetForm();
+        setSuccessMessage(
+          `Thank you for your submission! It will be reviewed shortly.`
+        );
       }}
     >
       {({
@@ -171,6 +195,11 @@ export default function Form({ showErrors }: FormProps) {
           >
             Submit
           </Button>
+          {errorMessage && (
+            <p className={styles.error} role="alert">
+              {errorMessage}
+            </p>
+          )}
           <p role="status">{successMessage}</p>
         </form>
       )}

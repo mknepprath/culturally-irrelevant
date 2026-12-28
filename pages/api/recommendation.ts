@@ -1,39 +1,34 @@
-import Airtable from "airtable";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-Airtable.configure({
-  endpointUrl: "https://api.airtable.com",
-  apiKey: process.env.AIRTABLE_ACCESS_TOKEN,
-});
+import { createRecord, sendError } from "../../libs/airtable";
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
-  const base = Airtable.base("app0uIxz4txpmmuCI");
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
 
-  const body = JSON.parse(req.body);
+  let body: Record<string, string>;
+  try {
+    body = JSON.parse(req.body);
+  } catch {
+    res.status(400).json({ error: "Invalid JSON" });
+    return;
+  }
 
-  base("Recommendations").create(
-    [
-      {
-        fields: {
-          // Alert: {
-          //   id: "usrHPjzq5pfF12oRM",
-          //   email: "mknepprath@gmail.com",
-          //   name: "Michael Knepprath",
-          // },
-          Medium: body.medium,
-          Message: body.message,
-          Name: body.name,
-          Official: false,
-          Recommendation: body.recommendation,
-          Year: body.year,
-        },
-      },
-    ],
-    (error, records) => {
-      if (error) {
-        console.error(error);
-      }
-      res.status(200).json(records);
-    }
-  );
+  try {
+    const records = await createRecord("Recommendations", {
+      Medium: body.medium,
+      Message: body.message,
+      Name: body.name,
+      Official: false,
+      Recommendation: body.recommendation,
+      Year: body.year,
+    });
+    res.status(200).json(records);
+  } catch (error) {
+    sendError(res, error);
+  }
 };

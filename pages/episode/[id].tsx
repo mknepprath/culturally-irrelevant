@@ -7,7 +7,7 @@ import Footer from "../../components/footer";
 import InternalLink from "../../components/internal-link";
 import Message from "../../components/message";
 import fetcher from "../../libs/fetch";
-import type { Recommendation } from "../../libs/types";
+import { useRecommendations } from "../../libs/use-airtable";
 import styles from "../index.module.css";
 
 interface EpisodeData {
@@ -23,10 +23,7 @@ export default function Episode() {
     () => query.id && `/api/episode/${query.id}`,
     fetcher
   );
-  const { data: recommendations, error: recError } = useSWR<Recommendation[]>(
-    "/api/recommendations",
-    fetcher
-  );
+  const { recommendations, unavailable } = useRecommendations();
   const episodeRecommendations = recommendations?.filter(
     (rec) => rec.episode === data?.episode
   );
@@ -67,6 +64,11 @@ export default function Episode() {
           style={{ marginBottom: "1.5rem", width: "100%" }}
           year={data.date}
         />
+        {unavailable ? (
+          <Message>
+            Recommendations for this episode are temporarily unavailable.
+          </Message>
+        ) : null}
         <div className={styles.grid} data-cy="home-grid">
           {episodeRecommendations?.map((rec) => (
             <Card
